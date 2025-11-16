@@ -4,14 +4,11 @@ export interface Ship {
   nation: string;
   icons: Record<string, string>;
   tags: string[];
-  localization: Record<
-    string,
-    {
-      shortmark: Record<string, string>;
-      description: Record<string, string>;
-      mark: Record<string, string>;
-    }
-  >;
+  localization: {
+    shortmark: Record<string, string>;
+    description: Record<string, string>;
+    mark: Record<string, string>;
+  };
 }
 
 export interface ShipType {

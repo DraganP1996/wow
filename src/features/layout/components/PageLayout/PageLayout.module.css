@@ -14,8 +14,14 @@
   flex-direction: row;
   gap: var(--space-2);
   padding: var(--space-3) 0;
+  flex: 1;
+  padding: var(--space-2);
 }
 
 .sidenavContainer {
   margin-right: var(--space-6);
+}
+
+.pageContent {
+  flex: 1;
 }

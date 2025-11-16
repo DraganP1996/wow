@@ -29,7 +29,7 @@ export const PageLayout = () => {
       </div>
       <div className={styles.contentContainer}>
         <div className={styles.sidenavContainer}> {sidebar} </div>
-        <div className="">
+        <div className={styles.pageContent}>
           <Outlet />
         </div>
       </div>

@@ -1,5 +1,6 @@
 .shipsContentContainer {
   display: flex;
+  flex: 1;
   flex-direction: row;
   gap: var(--space-2);
 }

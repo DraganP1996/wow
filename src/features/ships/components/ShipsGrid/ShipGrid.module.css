@@ -1,5 +1,7 @@
 .grid {
   display: grid;
+  gap: var(--space-5);
+  flex: 1;
 }
 
 .header {
@@ -7,6 +9,24 @@
   font-size: var(--font-size-base);
   display: flex;
   flex-direction: row;
-  gap: var(--space-1);
+  gap: 2px;
   align-items: center;
+}
+
+.node {
+  position: relative;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-subtle);
+}
+
+.nodeName {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+}
+
+.level {
+  position: absolute;
+  top: 4px;
+  left: 4px;
 }
