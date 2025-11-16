@@ -1,7 +1,5 @@
-import type { Locale } from "../types";
-
 const languageNames = new Intl.DisplayNames(["en"], { type: "language" });
 
-export const localeToLabel = (locale: Locale) => {
+export const localeToLabel = (locale: string) => {
   return languageNames.of(locale) ?? locale;
 };

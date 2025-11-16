@@ -1,0 +1,21 @@
+.headerContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.navigationWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+}
+
+.sidenavContainer {
+  margin-right: var(--space-6);
+}

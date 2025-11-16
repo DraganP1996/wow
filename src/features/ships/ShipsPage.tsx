@@ -1,15 +1,5 @@
-import { ShipsContent, ShipsHeader } from "./components";
-import { useShipTypeData } from "./hooks";
+import { ShipsContent } from "./components";
 
 export const ShipsPage = () => {
-  const { shipTypes } = useShipTypeData();
-
-  console.log("Check ship types data", shipTypes);
-
-  return (
-    <div>
-      <ShipsHeader />
-      <ShipsContent />
-    </div>
-  );
+  return <ShipsContent />;
 };

@@ -1,10 +1,4 @@
-.nationList {
-  font-family: var(--font-ui);
-  position: relative;
-  z-index: 1;
-}
-
-.nation {
+.item {
   padding: var(--space-2) var(--space-3);
   text-transform: uppercase;
   display: flex;
@@ -13,6 +7,7 @@
   position: relative;
   z-index: 1;
   cursor: pointer;
+  height: 40px;
 }
 
 .active {
@@ -20,12 +15,12 @@
   background-color: var(--transparent-white-bg);
 }
 
-.nation:hover {
+.item:hover {
   color: #000;
   background-color: var(--transparent-white-bg);
 }
 
-.nation:hover::after,
+.item:hover::after,
 .active::after {
   content: "";
   position: absolute;
@@ -36,11 +31,4 @@
   border-top: 20px solid transparent;
   border-bottom: 20px solid transparent;
   border-left: 16px solid var(--transparent-white-bg);
-}
-
-.backgroundImage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 0;
 }
