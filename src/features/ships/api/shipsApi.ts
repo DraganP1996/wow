@@ -16,16 +16,31 @@ export const shipsApi = wowApi.injectEndpoints({
       },
       keepUnusedDataFor: 60 * 5,
     }),
-    getNations: build.query<Nation[], void>({
-      query: () => "nations/",
-      transformResponse: (raw: WowResponse<Nation[]>) => {
-        if (raw.status !== "ok" || !raw.data) {
-          throw new Error(raw.error || "Failed to fetch ships");
-        }
-        return raw.data;
-      },
-      keepUnusedDataFor: 60 * 5,
-    }),
+    getNations: build.query<{ byName: Record<string, Nation>; byId: Record<number, Nation> }, void>(
+      {
+        query: () => "nations/",
+        transformResponse: (raw: WowResponse<Nation[]>) => {
+          if (raw.status !== "ok" || !raw.data) {
+            throw new Error(raw.error || "Failed to fetch ships");
+          }
+
+          const byName: Record<string, Nation> = {};
+          const byId: Record<number, Nation> = {};
+
+          for (const nation of raw.data) {
+            if (nation.tags.includes("hidden")) {
+              continue;
+            }
+
+            byName[nation.name] = nation;
+            byId[nation.id] = nation;
+          }
+
+          return { byName, byId };
+        },
+        keepUnusedDataFor: 60 * 5,
+      }
+    ),
     getShipTypes: build.query<NormalizedCollection<ShipType>, void>({
       query: () => "vehicle_types_common/",
       transformResponse: (raw: WowResponse<Record<string, ShipType>>) => {

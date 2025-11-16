@@ -10,16 +10,11 @@ import { getLocalized } from "@/shared/utils";
 
 export const NationsSidebar = () => {
   const dispatch = useAppDispatch();
-  const { nations } = useNationsData();
+  const { nationsById } = useNationsData();
   const locale = useAppSelector(selectLocale);
   const selectedNation = useAppSelector(selectFilteringNationId);
 
-  console.log("Check the nations", nations);
-
-  const activeNation = useMemo(
-    () => nations.find((nation) => nation.id === selectedNation),
-    [nations, selectedNation]
-  );
+  const activeNation = useMemo(() => nationsById[selectedNation], [selectedNation, nationsById]);
 
   const selectNation = useCallback(
     (id: number) => {
@@ -31,14 +26,14 @@ export const NationsSidebar = () => {
 
   return (
     <SidebarContainer>
-      {nations.map((nation) => (
+      {Object.keys(nationsById).map((id) => (
         <VerticalNavigationItem
-          key={nation.id}
-          active={nation.id === activeNation?.id}
-          icon={nation.icons.tiny}
+          key={id}
+          active={+id === activeNation?.id}
+          icon={nationsById[+id].icons.tiny}
           iconAlt="Selected nation flag"
-          title={getLocalized(locale, nation.localization.mark)}
-          oClick={() => selectNation(nation.id)}
+          title={getLocalized(locale, nationsById[+id].localization.mark)}
+          oClick={() => selectNation(+id)}
         />
       ))}
     </SidebarContainer>

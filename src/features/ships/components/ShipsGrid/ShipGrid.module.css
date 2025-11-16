@@ -1,0 +1,12 @@
+.grid {
+  display: grid;
+}
+
+.header {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-base);
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-1);
+  align-items: center;
+}

@@ -4,7 +4,8 @@ export const useNationsData = () => {
   const { data, isLoading, isError } = useGetNationsQuery();
 
   return {
-    nations: data || [],
+    nationsByName: data?.byName || {},
+    nationsById: data?.byId || {},
     isLoading,
     isError,
   };
