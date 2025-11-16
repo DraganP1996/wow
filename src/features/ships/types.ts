@@ -35,10 +35,7 @@ export interface Nation {
   icons: Record<string, string>;
   color: number;
   tags: string[];
-  localization: Record<
-    string,
-    {
-      mark: Record<string, string>;
-    }
-  >;
+  localization: {
+    mark: Record<string, string>;
+  };
 }

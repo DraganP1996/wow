@@ -1,4 +1,4 @@
-import { ShipsHeader } from "./components";
+import { ShipsContent, ShipsHeader } from "./components";
 import { useShipTypeData } from "./hooks";
 
 export const ShipsPage = () => {
@@ -9,7 +9,7 @@ export const ShipsPage = () => {
   return (
     <div>
       <ShipsHeader />
-      Ships Page
+      <ShipsContent />
     </div>
   );
 };

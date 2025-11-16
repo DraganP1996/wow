@@ -2,11 +2,10 @@ import { useGetShipTypesQuery } from "../api";
 
 export const useShipTypeData = () => {
   const { data, isLoading, isError } = useGetShipTypesQuery();
-
-  console.log("Check the shiptypes", data);
+  const sortedShipTypes = data?.ids.map((id) => data.entities[id]).filter(Boolean);
 
   return {
-    shipTypes: data,
+    shipTypes: sortedShipTypes,
     isLoading,
     isError,
   };

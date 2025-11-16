@@ -1,18 +1,14 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 
-export type ShipTypeFilter = string | "all";
-export type NationFilter = string | "all";
 export type LevelFilter = number | "all";
 
 interface ShipsFiltersState {
-  type: ShipTypeFilter;
-  nation: NationFilter;
+  nationId: number;
   level: LevelFilter;
 }
 
 const initialState: ShipsFiltersState = {
-  type: "all",
-  nation: "all",
+  nationId: 0,
   level: "all",
 };
 
@@ -20,11 +16,8 @@ const shipsFiltersSlice = createSlice({
   name: "shipsFilters",
   initialState,
   reducers: {
-    setType(state, action: PayloadAction<ShipTypeFilter>) {
-      state.type = action.payload;
-    },
-    setNation(state, action: PayloadAction<NationFilter>) {
-      state.nation = action.payload;
+    setNation(state, action: PayloadAction<number>) {
+      state.nationId = action.payload;
     },
     setLevel(state, action: PayloadAction<LevelFilter>) {
       state.level = action.payload;
@@ -35,6 +28,6 @@ const shipsFiltersSlice = createSlice({
   },
 });
 
-export const { setType, setNation, setLevel, resetFilters } = shipsFiltersSlice.actions;
+export const { setNation, setLevel, resetFilters } = shipsFiltersSlice.actions;
 
 export default shipsFiltersSlice.reducer;

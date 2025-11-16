@@ -16,14 +16,13 @@ export const shipsApi = wowApi.injectEndpoints({
       },
       keepUnusedDataFor: 60 * 5,
     }),
-    getNations: build.query<NormalizedCollection<Nation>, void>({
+    getNations: build.query<Nation[], void>({
       query: () => "nations/",
-      transformResponse: (raw: WowResponse<Record<string, Nation>>) => {
+      transformResponse: (raw: WowResponse<Nation[]>) => {
         if (raw.status !== "ok" || !raw.data) {
           throw new Error(raw.error || "Failed to fetch ships");
         }
-
-        return normalize(raw.data);
+        return raw.data;
       },
       keepUnusedDataFor: 60 * 5,
     }),
