@@ -17,6 +17,13 @@
   position: relative;
   padding: var(--space-2);
   border: 1px solid var(--color-border-subtle);
+  cursor: pointer;
+}
+
+.node:hover {
+  border: 1px solid rgba(255, 204, 102, 0.9);
+  box-shadow: 0 0 16px rgba(255, 204, 102, 0.4);
+  transform: translateY(-2px);
 }
 
 .nodeName {
