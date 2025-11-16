@@ -1,0 +1,19 @@
+.navigationContainer {
+  display: flex;
+  flex-direction: row;
+  gap: var(--space-1);
+  border: 1px solid var(--color-border-subtle);
+  font-family: var(--font-ui);
+  width: fit-content;
+}
+
+.navigationItem {
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-2);
+}
+
+.activeNavigationItem {
+  border: 1px solid var(--color-border-subtle);
+  padding: var(--space-2);
+  background-color: var(--color-tab-active);
+}
