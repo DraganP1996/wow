@@ -8,8 +8,6 @@ export const useShipsData = () => {
   const selectedNationId = useAppSelector(selectFilteringNationId);
   const { nationsById, isLoading: nationsLoading } = useNationsData();
 
-  console.log("Check the selectednationId", selectedNationId);
-
   const combinedLoading = isLoading || nationsLoading;
   const hasNations = nationsById && Object.keys(nationsById).length > 0;
 

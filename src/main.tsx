@@ -9,6 +9,7 @@ import "./styles/theme.css";
 import App from "./App.tsx";
 
 import { store } from "./store.ts";
+import { AppErrorBoundary } from "./AppErrorBoundary.tsx";
 
 document.documentElement.setAttribute("data-theme", "wows");
 
@@ -16,7 +17,9 @@ createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <Provider store={store}>
       <BrowserRouter>
-        <App />
+        <AppErrorBoundary>
+          <App />
+        </AppErrorBoundary>
       </BrowserRouter>
     </Provider>
   </StrictMode>

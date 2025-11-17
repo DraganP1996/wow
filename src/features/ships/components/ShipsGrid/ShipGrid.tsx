@@ -1,39 +1,61 @@
-import type { FC } from "react";
+import { type FC } from "react";
+import { Grid } from "react-window";
 
 import type { ShipNodeType } from "../../types";
-import { ShipNode } from "./ShipNode";
 
 import styles from "./ShipGrid.module.css";
-import { ShipGridHeader } from "./ShipGridHeader";
 import { useSelectedShip } from "../../providers/SelectedShipProvier";
 import { ShipDialog } from "../ShipDialog";
-import { useShipsData } from "../../hooks";
+import { useShipsData, useShipGrid } from "../../hooks";
+import { GridCell } from "./GridCell";
 
 type ShipGridProps = {
   nodes: ShipNodeType[];
+  columnHeaders: string[];
 };
 
-export const ShipGrid: FC<ShipGridProps> = ({ nodes }) => {
+export const ShipGrid: FC<ShipGridProps> = ({ nodes, columnHeaders }) => {
   const { ships } = useShipsData();
   const { selectedShipId, closeDialog, handleShipClick } = useSelectedShip();
 
+  const {
+    bodyRef,
+    nodesByPosition,
+    columnCount,
+    rowCount,
+    cellWidth,
+    rowHeight,
+    gridWidth,
+    gridHeight,
+  } = useShipGrid({ nodes, columnHeaders });
+
+  const selectedShip = selectedShipId ? ships?.entities[selectedShipId] : undefined;
+
   return (
-    <div className={styles.grid}>
-      <ShipGridHeader />
-      {nodes.map((node) => (
-        <ShipNode
-          key={node.id}
-          node={node}
-          style={{
-            gridColumn: node.col + 1,
-            gridRow: node.row + 1,
+    <div className={styles.gridWrapper}>
+      <div ref={bodyRef} className={styles.gridBody}>
+        <Grid
+          cellComponent={GridCell}
+          cellProps={{
+            nodesByPosition,
+            onShipClick: handleShipClick,
+            columnHeaders,
           }}
-          onClick={() => handleShipClick(node.id)}
+          columnCount={columnCount}
+          columnWidth={cellWidth}
+          rowCount={rowCount}
+          rowHeight={rowHeight}
+          style={{
+            width: gridWidth,
+            height: gridHeight,
+          }}
+          defaultHeight={gridHeight}
+          defaultWidth={gridWidth}
+          overscanCount={2}
         />
-      ))}
-      {!!selectedShipId && !!ships?.entities[selectedShipId] && (
-        <ShipDialog ship={ships.entities[selectedShipId]} onClose={closeDialog} />
-      )}
+      </div>
+
+      {!!selectedShip && <ShipDialog ship={selectedShip} onClose={closeDialog} />}
     </div>
   );
 };

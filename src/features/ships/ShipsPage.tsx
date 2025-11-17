@@ -1,5 +1,7 @@
 import { ShipsContent } from "./components";
 
-export const ShipsPage = () => {
+const ShipsPage = () => {
   return <ShipsContent />;
 };
+
+export default ShipsPage;

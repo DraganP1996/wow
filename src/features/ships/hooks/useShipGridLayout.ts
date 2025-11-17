@@ -7,13 +7,12 @@ export const useShipGridLayout = () => {
   const { ships, isLoading: shipsLoading } = useShipsData();
   const { shipTypes, isLoading: typesLoading } = useShipTypeData();
 
-  console.log("Initial ships before creation of nodes", ships);
-
-  const { nodes, levels } = useMemo(() => {
+  const { nodes, levels, columnHeaders } = useMemo(() => {
     if (!ships || !ships.ids.length || !shipTypes || !shipTypes.ids.length) {
       return {
         nodes: [],
         levels: [],
+        columnHeaders: [] as string[],
       };
     }
 
@@ -24,10 +23,13 @@ export const useShipGridLayout = () => {
     // [Type => Grid column index / sort_order] mapping
     const typeIndex = new Map<string, number>();
 
+    const columnHeaders: string[] = [];
+
     shipTypes.ids.map((id) => {
       const type = shipTypes.entities[id];
 
-      typeIndex.set(id, type.sort_order);
+      typeIndex.set(id, type.sort_order - 1);
+      columnHeaders[type.sort_order - 1] = id;
     });
 
     const filteredShips = ships.ids.filter(
@@ -42,7 +44,7 @@ export const useShipGridLayout = () => {
       const shipDetails = ships.entities[id];
 
       const col = typeIndex.get(shipDetails.tags[0]) ?? 0;
-      const row = shipDetails.level;
+      const row = shipDetails.level - 1;
 
       return {
         col,
@@ -55,6 +57,7 @@ export const useShipGridLayout = () => {
     return {
       nodes,
       levels: sortedLevels,
+      columnHeaders,
     };
   }, [ships, shipTypes]);
 
@@ -62,5 +65,6 @@ export const useShipGridLayout = () => {
     nodes,
     levels,
     isLoading: shipsLoading || typesLoading,
+    columnHeaders,
   };
 };

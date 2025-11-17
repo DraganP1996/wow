@@ -4,13 +4,30 @@
   flex: 1;
 }
 
-.header {
+.gridWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.gridHeader {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--size-1);
   font-family: var(--font-ui);
   font-size: var(--font-size-base);
-  display: flex;
-  flex-direction: row;
-  gap: 2px;
-  align-items: center;
+}
+
+.gridBody {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.gridCellInner {
+  padding: var(--space-2);
 }
 
 .node {

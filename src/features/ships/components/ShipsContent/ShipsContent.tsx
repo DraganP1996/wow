@@ -4,12 +4,12 @@ import { ShipGrid } from "../ShipsGrid";
 import styles from "./ShipsContent.module.css";
 
 export const ShipsContent = () => {
-  const { nodes } = useShipGridLayout();
+  const { nodes, columnHeaders } = useShipGridLayout();
 
   return (
     <SelectedShipProvider>
       <div className={styles.shipsContentContainer}>
-        <ShipGrid nodes={nodes} />
+        <ShipGrid nodes={nodes} columnHeaders={columnHeaders} />
       </div>
     </SelectedShipProvider>
   );

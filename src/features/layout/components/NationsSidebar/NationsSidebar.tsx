@@ -19,7 +19,6 @@ export const NationsSidebar = () => {
   const selectNation = useCallback(
     (id: number) => {
       dispatch(setNation(id));
-      console.log("Clicked on the nation", id);
     },
     [dispatch]
   );

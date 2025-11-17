@@ -4,7 +4,7 @@ import { localeToLabel } from "@/shared/utils";
 import { setLocale } from "./slice/profileSlice";
 import { selectLocale } from "./slice/selectors";
 
-export const ProfilePage = () => {
+const ProfilePage = () => {
   const dispatch = useAppDispatch();
   const selectedLocale = useAppSelector(selectLocale);
 
@@ -31,3 +31,5 @@ export const ProfilePage = () => {
     </div>
   );
 };
+
+export default ProfilePage;
