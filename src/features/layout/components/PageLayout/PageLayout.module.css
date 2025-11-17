@@ -16,6 +16,7 @@
   padding: var(--space-3) 0;
   flex: 1;
   padding: var(--space-2);
+  overflow-x: auto;
 }
 
 .sidenavContainer {
@@ -24,4 +25,5 @@
 
 .pageContent {
   flex: 1;
+  display: flex;
 }
